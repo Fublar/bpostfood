@@ -21,7 +21,8 @@ function locked_(fn){const l=LockService.getScriptLock();l.waitLock(10000);try{r
 function week_(now){now=now||new Date();const parts=Utilities.formatDate(now,ZONE,'yyyy-MM-dd HH:mm').split(' '), d=new Date(parts[0]+'T00:00:00Z'), day=d.getUTCDay();d.setUTCDate(d.getUTCDate()+(5-day+7)%7);const id=d.toISOString().slice(0,10), chinese=d.getUTCDate()<=7, time=parts[1].split(':').map(Number), limit=chinese?715:1015;return {id,chinese,limit,open:day!==5||time[0]*60+time[1]<limit};}
 function payUrl_(){const url=props_().getProperty('PAYMENT_URL')||'';return /^https:\/\/[^\s]+$/i.test(url)?url:'';}
 function doGet(){return HtmlService.createHtmlOutputFromFile('Index').setTitle('Bpost Food').addMetaTag('viewport','width=device-width, initial-scale=1, viewport-fit=cover');}
-function getConfig(){return {week:week_(),bancontact:!!payUrl_()};}
+function paymentSettings_(){const p=props_(),phone=(p.getProperty('WERO_PHONE')||'').trim(),iban=(p.getProperty('BANK_IBAN')||'').replace(/\s/g,'').toUpperCase(),name=(p.getProperty('BANK_NAME')||'').trim();return {phone:/^(?:\+32|0032|0)4\d{8}$/.test(phone.replace(/\s/g,''))?phone:'',iban:/^BE\d{14}$/.test(iban)&&name?iban:'',name};}
+function getConfig(){const p=paymentSettings_();return {week:week_(),wero:!!p.phone,transfer:!!p.iban};}
 function cleanItems_(items){
  if(!Array.isArray(items)||items.length<1||items.length>20)throw Error('Panier invalide (maximum 20 plats).');
  return items.map(x=>{
@@ -35,14 +36,15 @@ function cleanItems_(items){
  });
 }
 function rows_(){const sh=sheet_();return sh.getLastRow()<2?[]:sh.getRange(2,1,sh.getLastRow()-1,3).getValues().map((r,i)=>({row:i+2,order:JSON.parse(r[2])}));}
-function receipt_(o){return {id:o.id,name:o.name,payment:o.payment,items:o.items,total:o.total,paymentUrl:o.payment==='Bancontact'?payUrl_():''};}
+function receipt_(o){const p=paymentSettings_();return {id:o.id,name:o.name,payment:o.payment,items:o.items,total:o.total,recipient:o.payment==='Wero'?p.phone:o.payment==='Virement'?p.iban:'',recipientName:o.payment==='Virement'?p.name:'',reference:'PIZZA '+o.id.slice(0,8).toUpperCase()};}
 function submitOrder(request){return locked_(()=>{
  const s=week_(),id=String(request.id||''),name=String(request.name||'').trim();
- if(!/^[a-f0-9-]{36}$/i.test(id)||!name||name.length>80||!['Bancontact','Liquide'].includes(request.payment))throw Error('Commande invalide.');
+ if(!/^[a-f0-9-]{36}$/i.test(id)||!name||name.length>80||!['Wero','Virement','Liquide'].includes(request.payment))throw Error('Commande invalide.');
  const existing=rows_().find(r=>r.order.id===id);
  if(existing){if(existing.order.name!==name||existing.order.week!==request.week)throw Error('Référence déjà utilisée.');return receipt_(existing.order);}
  if(!s.open||s.chinese||request.week!==s.id)throw Error('Commandes fermées ou nouvelle semaine. Actualise la page.');
- if(request.payment==='Bancontact'&&!payUrl_())throw Error('Bancontact pas encore configuré. Choisis liquide ou contacte l’organisateur.');
+ const p=paymentSettings_();
+ if(request.payment==='Wero'&&!p.phone||request.payment==='Virement'&&!p.iban)throw Error('Mode de paiement non configuré. Choisis un autre mode.');
  const items=cleanItems_(request.items),total=items.reduce((a,b)=>a+b.price,0);
  if(total!==request.total)throw Error('Le tarif a changé. Vérifie ton panier.');
  const o={id,week:s.id,name,payment:request.payment,items,total,paid:false,created:new Date().toISOString()};
@@ -60,3 +62,5 @@ function requireAdmin_(token){const p=props_(),s=JSON.parse(p.getProperty('ADMIN
 function adminOrders(token,week){return locked_(()=>{requireAdmin_(token);week=week||week_().id;if(!/^\d{4}-\d{2}-\d{2}$/.test(week))throw Error('Date invalide.');return rows_().map(r=>r.order).filter(o=>o.week===week);});}
 function adminPaid(token,id,paid){return locked_(()=>{requireAdmin_(token);const r=rows_().find(x=>x.order.id===id);if(!r||typeof paid!=='boolean')throw Error('Commande inconnue.');r.order.paid=paid;sheet_().getRange(r.row,3).setValue(JSON.stringify(r.order));return r.order;});}
 function adminLogout(token){return locked_(()=>{requireAdmin_(token);props_().deleteProperty('ADMIN_SESSION');return true;});}
+
+function adminDelete(token,id){return locked_(()=>{requireAdmin_(token);const r=rows_().find(x=>x.order.id===id);if(!r)throw Error('Commande introuvable.');if(r.order.paid)throw Error('Annule d’abord la confirmation du paiement et vérifie le remboursement si nécessaire.');sheet_().deleteRow(r.row);return true;});}
