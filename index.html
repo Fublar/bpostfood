@@ -1,129 +1,21 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>La bouffe du vendredi chez bpost</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: white;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: #cc0000;
-      background-image: url('background.png');
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-size: cover;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 0 15px;
-    }
-    body::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(204, 0, 0, 0.6);
-      z-index: 0;
-    }
-    h1 {
-      position: relative;
-      z-index: 1;
-      font-size: 2.2rem;
-      font-weight: bold;
-      margin-bottom: 25px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-    }
-    .container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 400px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      padding: 0 15px;
-    }
-    .button {
-      background-color: white;
-      color: #cc0000;
-      border: none;
-      border-radius: 8px;
-      padding: 15px 40px;
-      font-size: 1.5rem;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-      transition: background-color 0.3s, color 0.3s;
-      text-align: center;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .button:hover:not(.disabled) {
-      background-color: #990000;
-      color: white;
-    }
-    .disabled {
-      background-color: #eee;
-      color: #999;
-      cursor: not-allowed;
-      box-shadow: none;
-      pointer-events: none;
-      text-decoration: none;
-    }
-    @media (max-width: 500px) {
-      body {
-        background-size: cover;
-        background-position: center center;
-      }
-      h1 {
-        font-size: 1.8rem;
-        margin-bottom: 20px;
-      }
-      .button {
-        font-size: 1.2rem;
-        padding: 12px 30px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <h1>La bouffe du vendredi chez bpost</h1>
-  <div class="container">
-    <a id="btn-pizza" href="https://docs.google.com/forms/d/e/1FAIpQLSfhI17Mvc8zuwkRXJbqCO0OAJpMaYPqs_2GfawLA-dDdz-S9g/viewform?usp=header" target="_blank" class="button">pizza & pâtes</a>
-    <a id="btn-chinois" href="https://docs.google.com/forms/d/e/1FAIpQLSfOTUCre2AhwfnyJbkC_yifuEw8SBDqtH1qssY4uHxXod-5ng/viewform?usp=header" target="_blank" class="button">Chinois</a>
-  </div>
-
-  <script>
-    const today = new Date();
-    const day = today.getDate();
-
-    const btnPizza = document.getElementById('btn-pizza');
-    const btnChinois = document.getElementById('btn-chinois');
-
-    if(day >= 1 && day <= 7) {
-      btnChinois.classList.remove('disabled');
-      btnChinois.href = "https://docs.google.com/forms/d/e/1FAIpQLSfOTUCre2AhwfnyJbkC_yifuEw8SBDqtH1qssY4uHxXod-5ng/viewform?usp=header";
-      btnChinois.style.pointerEvents = 'auto';
-
-      btnPizza.classList.add('disabled');
-      btnPizza.removeAttribute('href');
-      btnPizza.style.pointerEvents = 'none';
-    } else {
-      btnPizza.classList.remove('disabled');
-      btnPizza.href = "https://docs.google.com/forms/d/e/1FAIpQLSfhI17Mvc8zuwkRXJbqCO0OAJpMaYPqs_2GfawLA-dDdz-S9g/viewform?usp=header";
-      btnPizza.style.pointerEvents = 'auto';
-
-      btnChinois.classList.add('disabled');
-      btnChinois.removeAttribute('href');
-      btnChinois.style.pointerEvents = 'none';
-    }
-  </script>
-</body>
-</html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#191817"><title>Bpost Food — Le vendredi a du goût</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eae6df;color:#25221e;font:16px system-ui,sans-serif}main{max-width:480px;margin:auto;background:#faf8f3;min-height:100dvh;padding-bottom:110px}header{color:white;background:linear-gradient(115deg,#181715ee,#18171588),url(background.png) center/cover;padding:28px 22px 32px;border-radius:0 0 30px 30px}.brand{font-size:13px;font-weight:800;letter-spacing:3px;color:#ffad91}h1{font-size:38px;line-height:1.04;letter-spacing:-1.6px;margin:22px 0 10px}p{line-height:1.45}header p{color:#e8e1db;font-size:14px}.section{padding:18px 20px}.status{background:#fff;border:1px solid #e8dfd3;border-radius:19px;padding:15px;display:flex;justify-content:space-between;align-items:center;margin-top:-17px;position:relative;box-shadow:0 8px 22px #0000000b}.tag{color:#34664b;font-weight:800;font-size:12px;letter-spacing:.5px}.muted{color:#756e66;font-size:13px}h2{font-size:23px;letter-spacing:-.7px;margin:12px 0}button,input,select,textarea{font:inherit}button,a.action{border:0;border-radius:14px;padding:14px;font-weight:750;cursor:pointer;min-height:46px}button:disabled{opacity:.45;cursor:not-allowed}button.primary,a.action{background:#b91e36;color:white;text-decoration:none;text-align:center;display:block;width:100%}input,select,textarea{width:100%;border:1px solid #ded7ce;border-radius:13px;padding:13px;background:white;color:#25221e}label{display:block;font-weight:650;font-size:14px;margin:12px 0 7px}.tabs{display:flex;gap:7px;margin:15px 0;overflow:auto}.tabs button{white-space:nowrap;background:#eee8df;color:#39332c;padding:11px 15px}.tabs .active{background:#23211e;color:white}.item{display:flex;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid #e8e1d7}.item h3{margin:0 0 4px;font-size:17px}.item p{margin:0 0 7px;font-size:13px;color:#756e66}.item button{background:#f3e1dc;color:#aa2034;flex:none;width:48px;font-size:23px;padding:8px}.price{font-weight:800}.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:#faf8f3ee;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e4dcd2;backdrop-filter:blur(15px)}dialog{width:min(calc(100% - 24px),456px);max-height:88dvh;border:0;border-radius:24px;padding:22px;background:#faf8f3;color:inherit}dialog::backdrop{background:#151412aa}dialog h2{margin-top:0}.line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e6ddd3}.line button{background:none;color:#a21c30;padding:0;min-height:30px;font-size:13px}.pay{display:flex;gap:8px}.pay label{flex:1;background:white;border:1px solid #ded7ce;border-radius:14px;padding:13px;display:flex;align-items:center;gap:8px}.pay input{width:auto}.secondary{background:#eee8df;color:#29241e;width:100%;margin-top:8px}.notice{padding:12px;background:#f4e9d8;border-radius:12px;font-size:13px}.total{font-size:25px;font-weight:800}footer{text-align:center;padding:20px;font-size:12px;color:#756e66} [hidden]{display:none!important}
+</style></head><body><main><header><div class="brand">BPOST FOOD / ÉQUIPE</div><h1>Le vendredi<br>a du goût.</h1><p>Un bon repas, entre collègues.</p></header><div class="section"><div class="status"><div><div class="tag" id="status"></div><div class="muted" id="date"></div></div><strong id="cutoff"></strong></div><p class="notice">Version de test : commandes enregistrées uniquement sur ce téléphone. Aucun paiement réel.</p><div id="china" hidden><h2>🥡 Le vendredi chinois</h2><p>Le formulaire habituel reste disponible en attendant la nouvelle carte.</p><a class="action" id="chinaLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfOTUCre2AhwfnyJbkC_yifuEw8SBDqtH1qssY4uHxXod-5ng/viewform?usp=header">Commander chinois</a></div><div id="italy"><h2>Vivaldi · La carte</h2><div class="muted">48 pizzas • 23 pâtes</div><div class="tabs" id="tabs"><button class="active" data-cat="all">Tout</button><button data-cat="pizza">Pizzas</button><button data-cat="white">Blanches</button><button data-cat="pasta">Pâtes</button></div><input id="search" type="search" placeholder="Rechercher un plat, un ingrédient…"><div id="menu"></div></div></div><footer><button class="secondary" id="admin">Organisateur · aperçu local</button><p>Tarifs à confirmer auprès du restaurant.</p></footer><div class="dock" id="dock"><button class="primary" id="basket">Mon panier · 0,00 €</button></div></main>
+<dialog id="dish"><form id="dishForm"><h2 id="dishTitle"></h2><p class="muted" id="desc"></p><label for="size">Taille</label><select id="size"></select><div id="extras"></div><label for="note">Précisions / ingrédients à retirer</label><textarea id="note" maxlength="160" rows="2"></textarea><p class="total" id="dishPrice"></p><button class="primary">Ajouter au panier</button><button type="button" class="secondary" data-close="dish">Retour</button></form></dialog>
+<dialog id="checkout"><form id="orderForm"><h2>Mon panier</h2><div id="lines"></div><p class="total" id="sum"></p><label for="name">Prénom et nom</label><input id="name" required maxlength="80" autocomplete="name"><label>Mode de paiement (obligatoire)</label><div class="pay"><label><input type="radio" name="payment" value="Bancontact" required> Bancontact</label><label><input type="radio" name="payment" value="Liquide" required> Liquide</label></div><button class="primary" id="submit">Valider ma commande</button><button type="button" class="secondary" data-close="checkout">Continuer mes achats</button></form></dialog>
+<dialog id="receipt"><h2>Commande test enregistrée</h2><div id="receiptText"></div><p class="notice" id="payInfo"></p><button class="primary" data-close="receipt">Terminé</button></dialog>
+<dialog id="manager"><h2>Commandes de la semaine</h2><p class="notice">Aperçu local non sécurisé. Aucun accès aux autres téléphones.</p><div id="orders"></div><button class="secondary" id="copy">Copier la liste</button><button class="secondary" data-close="manager">Fermer</button></dialog>
+<script src="menu.js"></script><script>
+const $=id=>document.getElementById(id), euro=n=>(n/100).toLocaleString('fr-BE',{style:'currency',currency:'EUR'}), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function session(now=new Date()){const a=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]));const d=new Date(Date.UTC(+a.year,+a.month-1,+a.day));const weekday=d.getUTCDay();d.setUTCDate(d.getUTCDate()+(5-weekday+7)%7);const chinese=d.getUTCDate()<=7,limit=chinese?715:1015;return {id:d.toISOString().slice(0,10),chinese,open:weekday!==5||(+a.hour*60 + +a.minute)<limit,limit}}
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},write=(k,v)=>{localStorage.setItem(k,JSON.stringify(v))};let s=session(),cart=read('bf-cart-'+s.id,[]),orders=read('bf-orders-'+s.id,[]),cat='all',chosen=0;const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const category=i=>i>=48?'pasta':i>=44?'white':'pizza';const sizes=i=>category(i)==='pasta'?[['Portion',MENU[i][2]]]:['Petite','Moyenne','Familiale'].map((n,j)=>[n,MENU[i][j+2]]).filter(x=>x[1]!=null);const total=items=>items.reduce((a,b)=>a+b.price,0);function sync(){let n=session();if(n.id!==s.id){document.querySelectorAll('dialog[open]').forEach(x=>x.close());s=n;cart=read('bf-cart-'+s.id,[]);orders=read('bf-orders-'+s.id,[])}s=n;$('status').textContent=s.open?'● COMMANDES OUVERTES':'● COMMANDES CLÔTURÉES';$('date').textContent='Vendredi '+s.id.split('-').reverse().join('/');$('cutoff').textContent=s.chinese?'11:55':'16:55';$('china').hidden=!s.chinese;$('italy').hidden=s.chinese;$('dock').hidden=s.chinese;$('chinaLink').hidden=!s.open;render();basket()}
+function render(){const q=norm($('search').value);$('menu').innerHTML=MENU.map((m,i)=>({m,i})).filter(({m,i})=>(cat==='all'||category(i)===cat)&&norm(m[0]+' '+m[1]).includes(q)).map(({m,i})=>'<article class="item"><div style="flex:1"><h3>'+esc(m[0])+'</h3><p>'+esc(m[1])+'</p><span class="price">'+(sizes(i).length>1?'Dès ':'')+euro(Math.round(Math.min(...sizes(i).map(x=>x[1]))*100))+'</span></div><button aria-label="Ajouter '+esc(m[0])+'" data-i="'+i+'" '+(!s.open?'disabled':'')+'>+</button></article>').join('')||'<p>Aucun plat trouvé.</p>'}
+function extras(){let sz=sizes(chosen)[+$('size').value][0];return category(chosen)==='pasta'?[['Bolognaise',500],['Crème tomate',500],['4 fromages',500]]:MENU[chosen][0]==='Nutella'?[]:[['Ingrédient supplémentaire (à préciser)',sz==='Familiale'?250:150],['Scampis',250],['Burrata',400]]}
+function selected(){let size=sizes(chosen)[+$('size').value],ex=[...$('extras').querySelectorAll('input:checked')].map(e=>extras()[+e.value]);return {name:MENU[chosen][0],size:size[0],extras:ex.map(x=>x[0]),note:$('note').value.trim(),price:Math.round(size[1]*100)+ex.reduce((a,b)=>a+b[1],0)}}
+function extraRender(){$('extras').innerHTML=extras().map((x,i)=>'<label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="checkbox" value="'+i+'">'+esc(x[0])+' + '+euro(x[1])+'</label>').join('');$('dishPrice').textContent=euro(selected().price)}
+$('menu').onclick=e=>{if(e.target.dataset.i===undefined||!session().open)return;chosen=+e.target.dataset.i;$('dishTitle').textContent=MENU[chosen][0];$('desc').textContent=MENU[chosen][1];$('size').innerHTML=sizes(chosen).map((x,i)=>'<option value="'+i+'" '+(x[0]==='Moyenne'?'selected':'')+'>'+x[0]+' · '+euro(Math.round(x[1]*100))+'</option>').join('');$('note').value='';extraRender();$('dish').showModal()};$('size').onchange=extraRender;$('extras').onchange=()=>$('dishPrice').textContent=euro(selected().price);$('dishForm').onsubmit=e=>{e.preventDefault();if(!session().open||session().id!==s.id){sync();return}cart.push(selected());write('bf-cart-'+s.id,cart);$('dish').close();basket()};$('tabs').onclick=e=>{if(!e.target.dataset.cat)return;cat=e.target.dataset.cat;[...$('tabs').children].forEach(b=>b.classList.toggle('active',b===e.target));render()};$('search').oninput=render;function detail(i){return [i.name,i.size,...i.extras.map(x=>'+ '+x),i.note].filter(Boolean).join(' · ')}
+function basket(){$('basket').textContent='Mon panier ('+cart.length+') · '+euro(total(cart));$('lines').innerHTML=cart.map((x,i)=>'<div class="line"><div>'+esc(detail(x))+'<br><button type="button" data-remove="'+i+'">Retirer</button></div><b>'+euro(x.price)+'</b></div>').join('')||'<p>Panier vide.</p>';$('sum').textContent=euro(total(cart));$('submit').disabled=!s.open||!cart.length||s.chinese}
+$('lines').onclick=e=>{if(e.target.dataset.remove===undefined)return;cart.splice(+e.target.dataset.remove,1);write('bf-cart-'+s.id,cart);basket()};$('basket').onclick=()=>{$('name').value=read('bf-name','');basket();$('checkout').showModal()};$('orderForm').onsubmit=e=>{e.preventDefault();let current=session();if(!current.open||current.id!==s.id||current.chinese||!cart.length){sync();return}let payment=new FormData(e.target).get('payment'),name=$('name').value.trim();if(!name||!['Bancontact','Liquide'].includes(payment))return;let order={id:crypto.randomUUID(),name,payment,paid:false,items:cart};orders.push(order);write('bf-orders-'+s.id,orders);write('bf-name',name);cart=[];write('bf-cart-'+s.id,cart);$('checkout').close();basket();$('receiptText').textContent=name+' · '+euro(total(order.items))+' · '+payment;$('payInfo').textContent=payment==='Liquide'?'Prévois le montant exact en espèces.':'Lien Bancontact non configuré dans cette démo. Aucun paiement envoyé.';$('receipt').showModal()};
+function manager(){ $('orders').innerHTML=orders.map((o,i)=>'<div class="line"><div><b>'+esc(o.name)+'</b><br>'+o.items.map(x=>esc(detail(x))).join('<br>')+'<br>'+esc(o.payment)+' · '+euro(total(o.items))+'</div><button data-paid="'+i+'">'+(o.paid?'Reçu ✓':'À recevoir')+'</button></div>').join('')||'<p>Aucune commande cette semaine.</p>'}
+$('admin').onclick=()=>{manager();$('manager').showModal()};$('orders').onclick=e=>{if(e.target.dataset.paid===undefined)return;let o=orders[+e.target.dataset.paid];o.paid=!o.paid;write('bf-orders-'+s.id,orders);manager()};$('copy').onclick=async()=>{let g=new Map();orders.flatMap(o=>o.items).forEach(i=>g.set(detail(i),(g.get(detail(i))||0)+1));let t=[...g].map(([n,q])=>q+' × '+n).join('\n');try{await navigator.clipboard.writeText(t);alert('Liste copiée')}catch{prompt('Copier la liste',t)}};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());sync();setInterval(sync,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+</script></body></html>
